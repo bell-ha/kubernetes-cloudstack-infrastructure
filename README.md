@@ -1,6 +1,6 @@
 # Kubernetes 클러스터 인프라 구축
 
-공인 IP 하나, 로드밸런서 없는 사설 클라우드에 세운 3노드 클러스터
+공인 IP 하나, 로드밸런서 없는 사설 클라우드에 구축한 3노드 클러스터
 
 포트폴리오: https://bell-ha.github.io/projects/k8s-infra/
 
@@ -12,7 +12,7 @@
 
 사설 CloudStack(DKU 존) 위에 Terraform으로 VM 3대를 만들고, Ansible로 Kubernetes v1.30 클러스터를 세운 뒤 GitLab, Jenkins, 사설 Docker Registry를 올렸습니다. GitLab에 올린 테스트 앱을 Jenkins가 Kaniko로 빌드해 레지스트리에 넣고 클러스터에 배포합니다.
 
-퍼블릭 클라우드가 아니라서 `type: LoadBalancer` 서비스에 로드밸런서를 붙여 주는 장치가 없고, 공인 IP도 하나만 받습니다. 이 두 가지가 설계 제약의 대부분이었습니다.
+퍼블릭 클라우드가 아니라서 `type: LoadBalancer` 서비스에 로드밸런서를 붙여 주는 장치가 없고, 공인 IP도 하나만 받습니다.
 
 - **프로비저닝**: Terraform (CloudStack provider 0.5)
 - **구성 관리**: Ansible 롤 5개
