@@ -10,7 +10,7 @@
 
 ## 개요
 
-사설 CloudStack(DKU 존) 위에 Terraform으로 VM 3대를 만들고, Ansible로 Kubernetes v1.30 클러스터를 세운 뒤 GitLab, Jenkins, 사설 Docker Registry를 올렸습니다. GitLab에 올린 테스트 앱을 Jenkins가 Kaniko로 빌드해 레지스트리에 넣고 클러스터에 배포합니다.
+사설 CloudStack(DKU 존) 위에 Terraform으로 VM 3대를 만들고, Ansible로 Kubernetes v1.30 클러스터를 구성한 뒤 GitLab, Jenkins, 사설 Docker Registry를 올렸습니다. GitLab에 올린 테스트 앱을 Jenkins가 Kaniko로 빌드해 레지스트리에 넣고 클러스터에 배포합니다.
 
 퍼블릭 클라우드가 아니라서 `type: LoadBalancer` 서비스에 로드밸런서를 붙여 주는 장치가 없고, 공인 IP도 하나만 받습니다.
 
@@ -66,7 +66,7 @@ CloudStack (DKU 존), 격리 네트워크 192.168.50.0/24, CNI Calico
 
 ### 재실행
 
-`kubeadm init`에는 `creates: /etc/kubernetes/admin.conf`, 워커 조인에는 `creates: /etc/kubernetes/kubelet.conf` 조건을 걸어 두었습니다. 다만 두 롤 모두 그 앞에서 `kubeadm reset -f`를 실행하므로, 지금 코드로 플레이북을 다시 돌리면 클러스터를 새로 초기화하고 다시 조인합니다.
+`kubeadm init`에는 `creates: /etc/kubernetes/admin.conf`, 워커 조인에는 `creates: /etc/kubernetes/kubelet.conf` 조건을 걸어 두었습니다. 다만 두 롤 모두 그 앞에서 `kubeadm reset -f`를 실행하므로, 지금 코드로 플레이북을 다시 실행하면 클러스터를 새로 초기화하고 다시 조인합니다.
 
 ---
 
